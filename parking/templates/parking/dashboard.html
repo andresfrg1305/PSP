@@ -1,0 +1,154 @@
+{% extends "parking/base.html" %} %} {% block content %}
+<div class="row">
+  <div class="col-md-12">
+    <div class="card shadow-sm mb-4">
+      <div class="card-header bg-primary text-white">
+        <h3 class="card-title mb-0">
+          <i class="fas fa-tachometer-alt me-2"></i>Panel de Control
+        </h3>
+      </div>
+      <div class="card-body">
+        <div class="row">
+          <div class="col-md-4">
+            <div class="card stat-card mb-4">
+              <div class="card-body text-center">
+                <h2 class="text-success">{{ total_parqueaderos }}</h2>
+                <p class="text-muted">Parqueaderos Totales</p>
+                <div class="progress">
+                  <div
+                    class="progress-bar bg-success"
+                    style="width: {{ porcentaje_disponibles }}%"
+                  ></div>
+                  <div
+                    class="progress-bar bg-danger"
+                    style="width: {{ porcentaje_ocupados }}%"
+                  ></div>
+                </div>
+                <small class="text-muted">
+                  {{ disponibles_count }} disponibles / {{ ocupados_count }}
+                  ocupados
+                </small>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="card stat-card mb-4">
+              <div class="card-body text-center">
+                <h2 class="text-info">{{ total_residentes }}</h2>
+                <p class="text-muted">Residentes Activos</p>
+                <div class="progress">
+                  <div
+                    class="progress-bar bg-info"
+                    style="width: {{ porcentaje_con_parqueadero }}%"
+                  ></div>
+                </div>
+                <small class="text-muted">
+                  {{ residentes_con_parqueadero }} con parqueadero asignado
+                </small>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="card stat-card mb-4">
+              <div class="card-body text-center">
+                <h2 class="text-warning">{{ asignaciones_hoy }}</h2>
+                <p class="text-muted">Asignaciones Hoy</p>
+                <div class="progress">
+                  <div
+                    class="progress-bar bg-warning"
+                    style="width: 100%"
+                  ></div>
+                </div>
+                <small class="text-muted">
+                  {{ asignaciones_mes }} este mes
+                </small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row mt-4">
+          <div class="col-md-6">
+            <div class="card">
+              <div class="card-header bg-success text-white">
+                <h4 class="card-title mb-0">
+                  <i class="fas fa-parking me-2"></i>Parqueaderos Recientes
+                </h4>
+              </div>
+              <div class="card-body">
+                <div class="table-responsive">
+                  <table class="table table-hover">
+                    <thead>
+                      <tr>
+                        <th>Número</th>
+                        <th>Tipo</th>
+                        <th>Estado</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {% for parqueadero in ultimos_parqueaderos %}
+                      <tr>
+                        <td>{{ parqueadero.numero_parqueadero }}</td>
+                        <td>{{ parqueadero.get_tipo_display }}</td>
+                        <td>
+                          <span
+                            class="badge bg-{% if parqueadero.estado == 'disponible' %}success{% else %}danger{% endif %}"
+                          >
+                            {{ parqueadero.get_estado_display }}
+                          </span>
+                        </td>
+                      </tr>
+                      {% endfor %}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="card">
+              <div class="card-header bg-info text-white">
+                <h4 class="card-title mb-0">
+                  <i class="fas fa-users me-2"></i>Residentes Recientes
+                </h4>
+              </div>
+              <div class="card-body">
+                <div class="table-responsive">
+                  <table class="table table-hover">
+                    <thead>
+                      <tr>
+                        <th>Nombre</th>
+                        <th>Unidad</th>
+                        <th>Fecha Ingreso</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {% for residente in ultimos_residentes %}
+                      <tr>
+                        <td>
+                          {{ residente.persona.nombre }} {{
+                          residente.persona.apellido }}
+                        </td>
+                        <td>
+                          {{ residente.unidad_residencial.numero_unidad }}
+                        </td>
+                        <td>
+                          {{ residente.fecha_inicio_residencia|date:"d/m/Y" }}
+                        </td>
+                      </tr>
+                      {% endfor %}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

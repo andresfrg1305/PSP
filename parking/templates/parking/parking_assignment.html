@@ -1,0 +1,85 @@
+{% extends "parking/base.html" %} {% load crispy_forms_tags %} {% block title
+%}Asignación de Parqueaderos {% block content %}
+<div class="row">
+  <div class="col-lg-8">
+    <div class="card shadow-sm mb-4">
+      <div class="card-header bg-primary text-white">
+        <h3 class="card-title mb-0">
+          <i class="fas fa-parking me-2"></i>Asignar Parqueadero
+        </h3>
+      </div>
+      <div class="card-body">
+        <form method="post" id="assignment-form">
+          {% csrf_token %} {{ form|crispy }}
+          <div class="d-grid gap-2 mt-4">
+            <button type="submit" class="btn btn-success btn-lg">
+              <i class="fas fa-save me-2"></i>Guardar Asignación
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="card shadow-sm">
+      <div class="card-header bg-info text-white">
+        <h3 class="card-title mb-0">
+          <i class="fas fa-list me-2"></i>Últimas Asignaciones
+        </h3>
+      </div>
+      <div class="card-body">
+        {% if asignaciones %}
+        <div class="list-group">
+          {% for asignacion in asignaciones %}
+          <div class="list-group-item">
+            <div class="d-flex w-100 justify-content-between">
+              <h5 class="mb-1">
+                P-{{ asignacion.parqueadero.numero_parqueadero }}
+              </h5>
+              <small class="text-muted"
+                >{{ asignacion.fecha_registro|timesince }}</small
+              >
+            </div>
+            <p class="mb-1">
+              {{ asignacion.residente.persona.nombre_completo }}<br />
+              <small
+                >{{ asignacion.fecha_inicio_asignacion|date:"d/m/Y" }} - {{
+                asignacion.fecha_fin_asignacion|date:"d/m/Y" }}</small
+              >
+            </p>
+          </div>
+          {% endfor %}
+        </div>
+        {% else %}
+        <div class="alert alert-warning">No hay asignaciones recientes</div>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="card shadow-sm mt-4">
+      <div class="card-header bg-secondary text-white">
+        <h3 class="card-title mb-0">
+          <i class="fas fa-chart-pie me-2"></i>Estadísticas
+        </h3>
+      </div>
+      <div class="card-body">
+        <div class="row text-center">
+          <div class="col-6">
+            <div class="stat-card bg-light p-3 rounded">
+              <h4 class="text-success">{{ disponibles_count }}</h4>
+              <p class="mb-0 text-muted">Disponibles</p>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="stat-card bg-light p-3 rounded">
+              <h4 class="text-danger">{{ ocupados_count }}</h4>
+              <p class="mb-0 text-muted">Ocupados</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
